@@ -1,0 +1,24 @@
+{
+  "name": "SalonHub — Multi-Vendor Salon Booking",
+  "short_name": "SalonHub",
+  "description": "Discover nearby salons, compare prices, select stylists, and book appointments instantly in English & Hindi.",
+  "start_url": "/?source=pwa",
+  "display": "standalone",
+  "background_color": "#FCF9F4",
+  "theme_color": "#1E1B19",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

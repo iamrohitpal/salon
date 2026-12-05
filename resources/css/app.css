@@ -1,0 +1,204 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.vue';
+@source '../js/**/*.js';
+
+@theme {
+    /* Semantic Accents */
+    --color-gold: #B8924A;
+    --color-success: #1E6F4E;
+    --color-on-success: #FFFFFF;
+    --color-warning: #9A6700;
+    --color-on-warning: #FFFFFF;
+
+    /* Light Mode Palette — Atelier Editorial */
+    --color-light-primary: #000000;
+    --color-light-on-primary: #FFFFFF;
+    --color-light-primary-container: #1E1B19;
+    --color-light-on-primary-container: #F3F0EB;
+    --color-light-secondary: #795916;
+    --color-light-on-secondary: #FFFFFF;
+    --color-light-secondary-container: #FFEED7;
+    --color-light-on-secondary-container: #5E4200;
+    --color-light-tertiary: #4A4643;
+    --color-light-on-tertiary: #FFFFFF;
+    --color-light-error: #BA1A1A;
+    --color-light-on-error: #FFFFFF;
+    --color-light-error-container: #FFDAD6;
+    --color-light-on-error-container: #93000A;
+    --color-light-background: #FCF9F4;
+    --color-light-on-background: #1C1C19;
+    --color-light-surface: #FCF9F4;
+    --color-light-surface-dim: #DCDAD5;
+    --color-light-surface-bright: #FCF9F4;
+    --color-light-surface-container-lowest: #FFFFFF;
+    --color-light-surface-container-low: #F6F3EE;
+    --color-light-surface-container: #F0EDE9;
+    --color-light-surface-container-high: #EBE8E3;
+    --color-light-surface-container-highest: #E5E2DD;
+    --color-light-on-surface: #1C1C19;
+    --color-light-surface-variant: #ECE0D9;
+    --color-light-on-surface-variant: #4D4540;
+    --color-light-outline: #7E7570;
+    --color-light-outline-variant: #D0C4BE;
+    --color-light-inverse-surface: #31302D;
+    --color-light-inverse-on-surface: #F3F0EB;
+
+    /* Dark Mode Palette */
+    --color-dark-primary: #CCC5C2;
+    --color-dark-on-primary: #1E1B19;
+    --color-dark-primary-container: #1C1917;
+    --color-dark-on-primary-container: #E9E1DD;
+    --color-dark-secondary: #EBC073;
+    --color-dark-on-secondary: #412D00;
+    --color-dark-secondary-container: #614400;
+    --color-dark-on-secondary-container: #FFDEA7;
+    --color-dark-tertiary: #C6C6C6;
+    --color-dark-on-tertiary: #2F3131;
+    --color-dark-error: #FFB4AB;
+    --color-dark-on-error: #690005;
+    --color-dark-error-container: #93000A;
+    --color-dark-on-error-container: #FFDAD6;
+    --color-dark-background: #131411;
+    --color-dark-on-background: #E5E2DD;
+    --color-dark-surface: #131411;
+    --color-dark-surface-dim: #131411;
+    --color-dark-surface-bright: #3A3936;
+    --color-dark-surface-container-lowest: #0E0E0C;
+    --color-dark-surface-container-low: #1C1C19;
+    --color-dark-surface-container: #20201D;
+    --color-dark-surface-container-high: #2A2A27;
+    --color-dark-surface-container-highest: #353532;
+    --color-dark-on-surface: #E5E2DD;
+    --color-dark-surface-variant: #4D4540;
+    --color-dark-on-surface-variant: #D0C4BE;
+    --color-dark-outline: #998F89;
+    --color-dark-outline-variant: #4D4540;
+    --color-dark-inverse-surface: #E5E2DD;
+    --color-dark-inverse-on-surface: #31302D;
+
+    /* Typography */
+    --font-display: 'Playfair', 'Noto Sans Devanagari', Georgia, serif;
+    --font-headline: 'Playfair', 'Noto Sans Devanagari', Georgia, serif;
+    --font-title: 'Alata', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Alata', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+    --font-label: 'Alata', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
+    --font-sans: 'Alata', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+
+    /* Radii */
+    --radius-sm: 6px;
+    --radius-md: 16px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-body);
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--color-light-background);
+        color: var(--color-light-on-background);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    html.dark body {
+        background-color: var(--color-dark-background);
+        color: var(--color-dark-on-background);
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.border-none),
+    select:not(.border-none),
+    textarea:not(.border-none) {
+        background-color: var(--color-light-surface-container-lowest);
+        color: var(--color-light-on-surface);
+        border: 1.5px solid var(--color-light-outline-variant);
+        border-radius: 12px;
+        padding: 0.625rem 0.875rem;
+        font-size: 0.875rem;
+        line-height: 1.4;
+        transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+        outline: none;
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.border-none)::placeholder,
+    textarea:not(.border-none)::placeholder {
+        color: var(--color-light-outline);
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.border-none):hover,
+    select:not(.border-none):hover,
+    textarea:not(.border-none):hover {
+        border-color: #B8924A;
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.border-none):focus,
+    select:not(.border-none):focus,
+    textarea:not(.border-none):focus {
+        border-color: #B8924A;
+        box-shadow: 0 0 0 3px rgba(184, 146, 74, 0.18);
+    }
+
+    select:not(.border-none) {
+        appearance: none;
+        padding-right: 2.25rem;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23795916' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 16px 16px;
+        cursor: pointer;
+    }
+
+    select.border-none:focus,
+    input.border-none:focus {
+        outline: none;
+        box-shadow: none;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        accent-color: #B8924A;
+        width: 1rem;
+        height: 1rem;
+        cursor: pointer;
+    }
+
+    html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.border-none),
+    html.dark select:not(.border-none),
+    html.dark textarea:not(.border-none) {
+        background-color: var(--color-dark-surface-container-low);
+        color: var(--color-dark-on-surface);
+        border-color: var(--color-dark-outline-variant);
+    }
+
+    html.dark select:not(.border-none) {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23EBC073' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+
+    html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.border-none):focus,
+    html.dark select:not(.border-none):focus,
+    html.dark textarea:not(.border-none):focus {
+        border-color: #EBC073;
+        box-shadow: 0 0 0 3px rgba(235, 192, 115, 0.18);
+    }
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
